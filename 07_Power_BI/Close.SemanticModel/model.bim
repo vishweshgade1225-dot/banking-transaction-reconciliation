@@ -1,0 +1,156 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Cases\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Cases",
+        "columns": [
+          {
+            "name": "case_id",
+            "dataType": "string",
+            "lineageTag": "943d8d20-6e52-4c9b-9f77-4ec293ccd0a6",
+            "sourceColumn": "case_id"
+          },
+          {
+            "name": "captured_at",
+            "dataType": "string",
+            "lineageTag": "37ea4edd-8ed4-4301-8218-10416259c49e",
+            "sourceColumn": "captured_at"
+          },
+          {
+            "name": "first_post",
+            "dataType": "string",
+            "lineageTag": "1029c4cb-9cb7-47b7-b968-8f5dca0183df",
+            "sourceColumn": "first_post"
+          },
+          {
+            "name": "last_post",
+            "dataType": "string",
+            "lineageTag": "984988c8-60ad-4d9c-beb4-1f6f0995415b",
+            "sourceColumn": "last_post"
+          },
+          {
+            "name": "channel",
+            "dataType": "string",
+            "lineageTag": "2af37b8a-fe2b-4ee2-bd39-77cb5cd93d4b",
+            "sourceColumn": "channel"
+          },
+          {
+            "name": "first_id",
+            "dataType": "string",
+            "lineageTag": "984a592f-fea6-4b7b-ba12-829442afa88e",
+            "sourceColumn": "first_id"
+          },
+          {
+            "name": "postings",
+            "dataType": "int64",
+            "lineageTag": "a64a0040-2c0c-4390-9f06-f4957a9831a2",
+            "sourceColumn": "postings"
+          },
+          {
+            "name": "expected",
+            "dataType": "decimal",
+            "lineageTag": "874cac4e-db56-440d-9b96-aea12fda24b0",
+            "sourceColumn": "expected"
+          },
+          {
+            "name": "booked",
+            "dataType": "decimal",
+            "lineageTag": "0a7d5d87-f0e0-4b4c-80c9-69dc9552691d",
+            "sourceColumn": "booked"
+          },
+          {
+            "name": "delta",
+            "dataType": "decimal",
+            "lineageTag": "5687bae9-4b9d-4a3a-8911-c230232a994b",
+            "sourceColumn": "delta"
+          },
+          {
+            "name": "outcome",
+            "dataType": "string",
+            "lineageTag": "be0a3718-8ecb-4532-88ad-e928161d8c98",
+            "sourceColumn": "outcome"
+          },
+          {
+            "name": "lag_hours",
+            "dataType": "double",
+            "lineageTag": "68b04af3-8ded-4695-b02f-a1ba15f19b71",
+            "sourceColumn": "lag_hours"
+          },
+          {
+            "name": "cross_month",
+            "dataType": "boolean",
+            "lineageTag": "0658b768-be48-4989-9dd1-bdfd5352862a",
+            "sourceColumn": "cross_month"
+          }
+        ],
+        "lineageTag": "a0b69779-a5cb-4275-9550-420dbcad6954",
+        "measures": [
+          {
+            "name": "Case count",
+            "expression": "COUNTROWS('Cases')",
+            "formatString": "#,0",
+            "lineageTag": "54b9f582-3f7d-420b-bad6-644dc34e73cf"
+          },
+          {
+            "name": "Review cases",
+            "expression": "COALESCE(CALCULATE(COUNTROWS('Cases'), KEEPFILTERS('Cases'[outcome] <> \"Matched\")),0)",
+            "formatString": "#,0",
+            "lineageTag": "035210b5-3541-4cd7-8ba4-daf564fcc69b"
+          },
+          {
+            "name": "Gross USD",
+            "expression": "SUMX('Cases',ABS('Cases'[delta]))",
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "lineageTag": "7756247a-18b4-4899-ae86-83df4ac3c14c"
+          },
+          {
+            "name": "Net USD",
+            "expression": "SUM('Cases'[delta])",
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "lineageTag": "9479545f-46a9-4263-a5e1-a0ed7056b443"
+          },
+          {
+            "name": "Match rate",
+            "expression": "DIVIDE(CALCULATE(COUNTROWS('Cases'), 'Cases'[outcome]=\"Matched\"), CALCULATE(COUNTROWS('Cases'),REMOVEFILTERS('Cases'[outcome]),'Cases'[expected]>0))",
+            "formatString": "0.00%",
+            "lineageTag": "39024053-12b7-43d7-ba82-d438d844dc93"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Cases",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "  Source = Csv.Document(File.Contents(\"C:\\Banking\\03_Cleaned_Data\\cases.csv\"),[Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),",
+                "  Headers = Table.PromoteHeaders(Source),",
+                "  Typed = Table.TransformColumnTypes(Headers, {{\"case_id\", type text}, {\"captured_at\", type text}, {\"first_post\", type text}, {\"last_post\", type text}, {\"channel\", type text}, {\"first_id\", type text}, {\"postings\", Int64.Type}, {\"expected\", Currency.Type}, {\"booked\", Currency.Type}, {\"delta\", Currency.Type}, {\"outcome\", type text}, {\"lag_hours\", type number}, {\"cross_month\", type logical}}, \"en-US\")",
+                "in Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+*.csv -text
+*.png binary
+*.py text eol=lf
+*.sql text eol=lf

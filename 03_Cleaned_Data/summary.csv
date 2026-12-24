@@ -1,0 +1,7 @@
+outcome,cases,expected_usd,booked_usd,net_usd,gross_usd
+Amount mismatch,62,6718.62,6745.12,26.50,35.50
+Ledger only,35,0.00,4602.58,4602.58,4602.58
+Matched,22270,2599261.34,2599261.34,0.00,0.00
+Missing reference,33,0.00,3327.19,3327.19,3327.19
+Multiple postings,58,8059.01,16118.02,8059.01,8059.01
+No linked posting,119,12332.75,0.00,-12332.75,12332.75

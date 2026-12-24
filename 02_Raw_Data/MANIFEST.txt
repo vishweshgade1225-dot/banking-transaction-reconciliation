@@ -1,0 +1,3 @@
+Synthetic training extracts. Counts exclude headers.
+processor.csv | 24,015 data rows | SHA256 2bd96d01f59ad575d5f061db4ca49e07813d5f53c5d365ed23c6b90e542ca2b0
+ledger.csv | 22,542 data rows | SHA256 870ad0135a73107a2523e3e0803dc73441e8d5839954a27c8f70f2fc3730ccc0
